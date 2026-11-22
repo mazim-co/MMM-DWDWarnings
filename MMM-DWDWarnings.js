@@ -22,6 +22,7 @@ Module.register("MMM-DWDWarnings", {
 		rotateInterval: 8000, // ms per warning when no ticker is shown
 		rotateDirection: "down", // "down": new warning enters from top, old leaves at bottom; "up": reverse
 		showWhenNoWarnings: true,
+		demo: false, // show fake warnings of all four levels (for screenshots and GIFs)
 		language: "de",
 		animationSpeed: 1000
 	},
@@ -41,7 +42,39 @@ Module.register("MMM-DWDWarnings", {
 		this.index = 0;
 		this.rotateTimer = null;
 		this.stage = null;
+		if (this.config.demo) {
+			this.warnings = this.demoWarnings();
+			this.updated = Date.now();
+			return; // no fetching in demo mode
+		}
 		this.sendSocketNotification("DWD_CONFIG", this.config);
+	},
+
+	// Fake warnings for screenshots / GIFs (config: demo: true)
+	demoWarnings() {
+		const h = 3600000;
+		const now = Date.now();
+		const de = this.config.language === "de";
+		const list = de
+			? [
+				[4, "Amtliche WARNUNG vor ORKANBÖEN", "Es treten orkanartige Böen mit Geschwindigkeiten über 120 km/h auf. Bleiben Sie in Gebäuden und meiden Sie Wälder."],
+				[3, "Amtliche WARNUNG vor STURMBÖEN", "Es treten Sturmböen mit Geschwindigkeiten bis 85 km/h aus westlicher Richtung auf. Achten Sie auf herabfallende Äste."],
+				[2, "Amtliche WARNUNG vor FROST", "Es tritt strenger Frost zwischen -5 °C und -8 °C auf. Glättegefahr auf Straßen und Gehwegen."],
+				[1, "Amtliche WARNUNG vor NEBEL", "Es tritt Nebel mit Sichtweiten unter 150 m auf. Bitte fahren Sie vorsichtig."]
+			]
+			: [
+				[4, "Official WARNING of HURRICANE-FORCE GUSTS", "Hurricane-force gusts above 120 km/h are expected. Stay indoors and avoid forests."],
+				[3, "Official WARNING of STORM GUSTS", "Storm gusts up to 85 km/h from the west are expected. Watch out for falling branches."],
+				[2, "Official WARNING of FROST", "Severe frost between -5 °C and -8 °C is expected. Risk of ice on roads and paths."],
+				[1, "Official WARNING of FOG", "Fog with visibility below 150 m is expected. Please drive carefully."]
+			];
+		return list.map(([level, headline, description], i) => ({
+			level,
+			headline,
+			description,
+			start: now + i * h,
+			end: now + (i + 9) * h
+		}));
 	},
 
 	stop() {
@@ -49,6 +82,7 @@ Module.register("MMM-DWDWarnings", {
 	},
 
 	socketNotificationReceived(notification, payload) {
+		if (this.config.demo) return;
 		if (notification === "DWD_WARNINGS") {
 			this.warnings = payload.slice(0, this.config.maxWarnings);
 			this.updated = Date.now();
