@@ -11,7 +11,7 @@ No API key needed
 Installation
 bash
 cd ~/MagicMirror/modules
-git clone https://github.com/YOUR_USERNAME/MMM-DWDWarnings.git
+git clone https://github.com/mazim-co/MMM-DWDWarnings.git
 
 Requires Node.js 18 or newer (uses the built-in fetch). No npm install needed.
 

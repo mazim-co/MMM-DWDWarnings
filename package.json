@@ -4,10 +4,10 @@
   "description": "MagicMirror² module showing official DWD (Deutscher Wetterdienst) weather warnings",
   "keywords": ["magicmirror", "magicmirror-module", "dwd", "weather", "warnings", "germany"],
   "license": "MIT",
-  "author": "YOUR NAME",
+  "author": "Your Real Name",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YOUR_USERNAME/MMM-DWDWarnings.git"
+    "url": "git+https://github.com/mazim-co/MMM-DWDWarnings.git"
   },
   "engines": {
     "node": ">=18"
