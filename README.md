@@ -82,9 +82,16 @@ With several warnings and the ticker enabled, the next warning is shown once the
 The DWD identifies regions by "Warnzellen-IDs". Look up your district or municipality in the DWD list:
 <https://www.dwd.de/DE/leistungen/opendata/help/warnungen/cap_warncellids_csv.html>
 
-To check that an ID works, open
+The module automatically selects the right DWD endpoint based on the `warnCellId` prefix:
+
+- **District, lake and coast IDs** (starting with `1`, `2`, `5` or `9`, e.g. `"102000000"` for Hamburg) are fetched from `warnings.json` (`warnings_en.json` for `language: "en"`).
+- **Municipality and borough IDs** (starting with `7` or `8`, e.g. `"702000107"` for Hamburg-Harburg or `"801059020"` for a municipality) are fetched from the DWD GeoServer WFS layer `dwd:Warnungen_Gemeinden`. Note that the DWD WFS layer only provides German warning texts; UI labels and date formatting still follow `language`.
+
+To check that a district ID works, open
 <https://www.dwd.de/DWD/warnungen/warnapp/json/warnings.json>
-while a warning is active in your area and search for the ID. It should appear as a key of the `warnings` object. The ID only appears there while a warning is active.
+while a warning is active in your area and search for the ID. For a municipality ID, open
+`https://maps.dwd.de/geoserver/dwd/ows?service=WFS&version=2.0.0&request=GetFeature&typeName=dwd:Warnungen_Gemeinden&outputFormat=application/json&CQL_FILTER=WARNCELLID=YOUR_ID`.
+An ID only returns entries while a warning is active.
 
 ## Trying it without a real warning
 
@@ -92,7 +99,7 @@ Set `demo: true` in the config. The module then shows four fake warnings, one pe
 
 ## Data source and disclaimer
 
-Data: [Deutscher Wetterdienst](https://www.dwd.de), licensed under CC BY 4.0. This module reads the DWD's public `warnings.json`, which is not a documented, guaranteed API and may change. This project is not affiliated with or endorsed by the DWD.
+Data: [Deutscher Wetterdienst](https://www.dwd.de), licensed under CC BY 4.0. This module reads the DWD's public `warnings.json` (for district/lake/coast IDs) and the DWD GeoServer WFS `dwd:Warnungen_Gemeinden` (for municipality/borough IDs). This project is not affiliated with or endorsed by the DWD.
 
 **For safety-critical decisions always consult <https://www.dwd.de/warnungen> or the official WarnWetter app.**
 

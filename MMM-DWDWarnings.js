@@ -5,7 +5,7 @@
  */
 Module.register("MMM-DWDWarnings", {
 	defaults: {
-		warnCellId: "", // REQUIRED: DWD warn cell ID, e.g. "112000000"
+		warnCellId: "", // REQUIRED: DWD warn cell ID (district e.g. "112000000" or municipality e.g. "702000107")
 		updateInterval: 10 * 60 * 1000, // fetch every 10 minutes
 		maxWarnings: 5, // max number of warnings in the rotation
 		minLevel: 1, // 1 = Wetterwarnung ... 4 = extremes Unwetter
